@@ -1,4 +1,4 @@
-from hello_world.formater import plain_text_upper_case
+from hello_world.formater import plain_text_upper_case, format_to_json
 import unittest
 
 
@@ -9,3 +9,7 @@ class TestFormater(unittest.TestCase):
         msg = r.split(" ")[1]
         self.assertTrue(name.isupper())
         self.assertTrue(msg.isupper())
+
+    def test_format_to_json(self):
+        r = format_to_json("Hello World!", "Beata B")
+        self.assertEqual(r, '{ "imie":"Beata B", "msg":"Hello World!"}')
